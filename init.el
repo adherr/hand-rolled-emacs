@@ -1801,10 +1801,11 @@ See `jf/treesit-language-available-p' for usage.")
   ;; (rspec-command-options "--color")
   )
 
-(use-package minitest
-  :after ruby-mode
-  :custom
-  (compilation-scroll-output nil))
+;; disabled: MELPA moved minitest-emacs to sourcehut and it fails to install; unused anyway
+;; (use-package minitest
+;;   :after ruby-mode
+;;   :custom
+;;   (compilation-scroll-output nil))
 
 ;; only activate rspec-mode or minitest-mode depending on the project I'm working in
 ;; lifted from HRS here: https://github.com/hrs/dotfiles/blob/main/emacs/.config/emacs/configuration.org#ruby
@@ -1825,11 +1826,11 @@ See `jf/treesit-language-available-p' for usage.")
 (defun +activate-ruby-tests-mode ()
   (if (+current-project-uses-minitest-p)
       (progn
-	(minitest-mode 1)
+	;; (minitest-mode 1)
 	(rspec-mode 0)
 	(rspec-verifiable-mode 0))
     (progn
-      (minitest-mode 0)
+      ;; (minitest-mode 0)
       (rspec-mode 1)
       (rspec-verifiable-mode 1))))
 
