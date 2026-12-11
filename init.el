@@ -293,7 +293,8 @@
       res))
 
   ;; Editorish things
-  (set-frame-font "Plex Mono 12" nil t)
+  ;; face, not set-frame-font: under --daemon there's no GUI frame yet at init
+  (set-face-attribute 'default nil :family "Plex Mono" :height 120)
   (setq-default indent-tabs-mode nil) ;; don't use tabs to indent
   (setq-default tab-width 8) ;; but maintain correct appearance
   (setq require-final-newline t) ;; Newline at end of file
