@@ -1380,7 +1380,8 @@ When `switch-to-buffer-obey-display-actions' is non-nil,
 ;; Never kill buffers or call lsp shutdown directly from the skill: a modified buffer prompts and hangs the call.
 (defun +worktree-teardown (dir)
   "Shut down LSP servers rooted under DIR and kill its buffers.
-Returns the names of modified buffers left alive."
+Buffers with a live process (terminals, including the agent's own session) are left for
+their owner to close.  Returns the names of modified buffers left alive."
   (let ((dir (file-name-as-directory (expand-file-name dir)))
         skipped)
     (when (fboundp 'lsp-session)
@@ -1389,9 +1390,10 @@ Returns the names of modified buffers left alive."
           (with-lsp-workspace ws (lsp--shutdown-workspace)))))
     (dolist (buf (buffer-list))
       (when (file-in-directory-p (buffer-local-value 'default-directory buf) dir)
-        (if (and (buffer-file-name buf) (buffer-modified-p buf))
-            (push (buffer-name buf) skipped)
-          (kill-buffer buf))))
+        (cond ((and (buffer-file-name buf) (buffer-modified-p buf))
+               (push (buffer-name buf) skipped))
+              ((get-buffer-process buf))
+              (t (kill-buffer buf)))))
     skipped))
 
 (use-package lsp-mode
