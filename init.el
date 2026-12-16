@@ -129,8 +129,9 @@
   ;; requested via the xterm-256color path -- term/screen.el exists
   ;; specifically for screen/tmux and forces modifyOtherKeys on instead
   (add-to-list 'term-file-aliases '("tmux-256color" . "screen"))
-  ;; Ghostty's TERM isn't a recognized xterm variant either
+  ;; Ghostty's and kitty's TERMs aren't recognized xterm variants either
   (add-to-list 'term-file-aliases '("xterm-ghostty" . "xterm-256color"))
+  (add-to-list 'term-file-aliases '("xterm-kitty" . "xterm-256color"))
   ;; not gated on (display-graphic-p): that's only true for the frame
   ;; that exists when init.el loads, not later emacsclient tty frames
   (xterm-mouse-mode 1)
