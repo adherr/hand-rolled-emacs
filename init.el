@@ -441,7 +441,9 @@
   ;; like ⏺ (U+23FA) and ✳ (U+2733) which Core Text would render double-width
   (when (fboundp 'set-fontset-font)
     (set-fontset-font t '(#x1F000 . #x1FAFF) "Apple Color Emoji" nil 'prepend)
-    (set-fontset-font t '(#x1F1E0 . #x1F1FF) "Apple Color Emoji" nil 'prepend)) ; flags
+    (set-fontset-font t '(#x1F1E0 . #x1F1FF) "Apple Color Emoji" nil 'prepend) ; flags
+    ;; media symbols (Claude's ⏺): Plex lacks them, and fallback otherwise depends on installed fonts
+    (set-fontset-font t '(#x23E9 . #x23FA) "IosevkaTerm Nerd Font" nil 'prepend))
   )
 ;; end MacOS
 
